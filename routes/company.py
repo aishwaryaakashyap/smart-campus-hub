@@ -101,6 +101,8 @@ def list_companies():
             'id': company.id,
             'name': company.name,
             'industry': company.industry,
+            'description': company.description,
+            'website': company.website,
             'location': company.location
         })
 

@@ -1026,6 +1026,236 @@
     display: none;
 }
 
+
+/* Placement Application Actions */
+.placement-application-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #e5d8dd;
+}
+
+.placement-application-actions button {
+    width: 100%;
+    padding: 11px 16px;
+    border-radius: 7px;
+    background: #762642;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.placement-application-actions button:disabled {
+    background: #e9e5e7;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.placement-message {
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.placement-message.success {
+    color: #17653a;
+}
+
+.placement-message.error {
+    color: #b42318;
+}
+
+
+/* Company Opportunities */
+
+.company-opportunity-intro {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.company-opportunity-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 20px;
+    margin-top: 18px;
+}
+
+.company-opportunity-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #e5d8dd;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.company-opportunity-card h3 {
+    color: #762642;
+    font-size: 21px;
+    margin: 0 0 5px;
+}
+
+.company-opportunity-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.company-opportunity-link {
+    display: block;
+    margin-top: auto;
+    padding: 12px 16px;
+    background: #762642;
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.company-opportunity-link:hover {
+    background: #591b31;
+}
+
+
+
+/* External placement opportunities */
+
+.external-placement-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e5d8dd;
+}
+
+.external-placement-section > h3 {
+    margin-bottom: 12px;
+    color: #762642;
+}
+
+.external-placement-section > p {
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.external-placement-link {
+    display: block;
+    padding: 12px 16px;
+    background: #762642;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.external-placement-link:hover {
+    background: #591b31;
+}
+
+
+
+.sg-panel {
+    padding: 15px 0;
+}
+
+.sg-select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.sg-button {
+    background: #762642;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.sg-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.sg-results {
+    margin-top: 25px;
+}
+
+.sg-card {
+    background: white;
+    border: 1px solid #e5d8dd;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+
+.sg-card h3 {
+    color: #762642;
+    margin-bottom: 15px;
+}
+
+.sg-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 15px;
+}
+
+.sg-percentage {
+    color: #762642;
+    font-size: 36px;
+}
+
+.sg-card progress {
+    width: 100%;
+    accent-color: #762642;
+}
+
+.sg-skill {
+    display: inline-block;
+    padding: 8px 12px;
+    margin: 4px;
+    border-radius: 6px;
+}
+
+.sg-required {
+    background: #f3e5eb;
+    color: #762642;
+}
+
+.sg-matched {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.sg-missing {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.sg-priority {
+    border-left: 4px solid #762642;
+    padding: 15px;
+    margin: 12px 0;
+    background: #faf7f8;
+}
+
+.sg-error {
+    color: #b91c1c;
+    margin-top: 12px;
+}
+
 </style>
 
     <link rel="stylesheet"
@@ -1060,7 +1290,12 @@
             My Skills
         </button>
 
-        <button type="button" onclick="loadSection('resume')">
+
+        <button type="button" onclick="loadSection('skill_gap')">
+            Skill Gap
+        </button>
+
+<button type="button" onclick="loadSection('resume')">
             Resume Analysis
         </button>
 
@@ -1099,6 +1334,12 @@
             </div>
 
             <div class="card clickable-card"
+                 onclick="loadSection('companies')">
+                <h3>Company Opportunities</h3>
+                <p>Explore registered companies and career websites.</p>
+            </div>
+
+            <div class="card clickable-card"
                  onclick="loadSection('applications')">
                 <h3>My Applications</h3>
                 <p>View your submitted placement applications.</p>
@@ -1116,7 +1357,14 @@
                 <p>See your registered technical skills.</p>
             </div>
 
-            <div class="card clickable-card"
+
+        <div class="card clickable-card"
+             onclick="loadSection('skill_gap')">
+            <h3>Skill Gap Analysis</h3>
+            <p>Identify missing skills and learning priorities.</p>
+        </div>
+
+<div class="card clickable-card"
                  onclick="loadSection('resume')">
                 <h3>Resume &amp; Career Intelligence</h3>
                 <p>Upload your resume and analyse it against placement drives.</p>
@@ -1158,6 +1406,7 @@
 
         const endpoints = {
             drives: "/api/drives/",
+            companies: "/api/companies/",
             applications: "/api/applications/my-applications",
             profile: "/api/students/profile",
             skills: "/api/skills/my-skills",
@@ -1168,9 +1417,11 @@
 
         const titles = {
             drives: "Placement Drives",
+            companies: "Company Opportunities",
             applications: "My Applications",
             profile: "My Profile",
             skills: "My Skills",
+            skill_gap: "Skill Gap Analysis",
             resume: "Resume & Career Intelligence",
             interviews: "Interview Experiences",
             grievances: "My Grievances",
@@ -1215,6 +1466,125 @@
             error.className = "error";
             error.textContent = message;
             content.appendChild(error);
+        }
+
+
+        function getSafeCompanyURL(value) {
+            if (typeof value !== "string" || !value.trim()) {
+                return null;
+            }
+
+            try {
+                const url = new URL(value.trim());
+
+                if (!["https:", "http:"].includes(url.protocol)) {
+                    return null;
+                }
+
+                if (!url.hostname || url.username || url.password) {
+                    return null;
+                }
+
+                return url.href;
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function renderCompanies(content, companies) {
+            if (!Array.isArray(companies)) {
+                showError(
+                    content,
+                    "Unable to load registered companies."
+                );
+                return;
+            }
+
+            if (companies.length === 0) {
+                const empty = document.createElement("p");
+                empty.className = "empty-message";
+                empty.textContent =
+                    "No companies have been registered yet.";
+                content.appendChild(empty);
+                return;
+            }
+
+            const intro = document.createElement("p");
+            intro.className = "company-opportunity-intro";
+            intro.textContent =
+                "Explore companies registered by your placement " +
+                "coordinator. External applications are completed " +
+                "on the company's website.";
+
+            content.appendChild(intro);
+
+            const grid = document.createElement("div");
+            grid.className = "company-opportunity-grid";
+
+            companies.forEach(company => {
+                const card = document.createElement("article");
+                card.className = "company-opportunity-card";
+
+                const heading = document.createElement("h3");
+                heading.textContent =
+                    company.name || "Unnamed Company";
+
+                card.appendChild(heading);
+
+                function addDetail(label, value) {
+                    const paragraph = document.createElement("p");
+                    const strong = document.createElement("strong");
+
+                    strong.textContent = label + ": ";
+
+                    paragraph.append(
+                        strong,
+                        document.createTextNode(
+                            value || "Not specified"
+                        )
+                    );
+
+                    card.appendChild(paragraph);
+                }
+
+                addDetail("Industry", company.industry);
+                addDetail("Location", company.location);
+
+                if (company.description) {
+                    addDetail(
+                        "Description",
+                        company.description
+                    );
+                }
+
+                const safeURL = getSafeCompanyURL(
+                    company.website
+                );
+
+                if (safeURL) {
+                    const link = document.createElement("a");
+
+                    link.href = safeURL;
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    link.className = "company-opportunity-link";
+                    link.textContent = "Visit Company Website";
+
+                    card.appendChild(link);
+                } else {
+                    const message = document.createElement("p");
+
+                    message.className = "empty-message";
+                    message.textContent =
+                        "No valid website link available.";
+
+                    card.appendChild(message);
+                }
+
+                grid.appendChild(card);
+            });
+
+            content.appendChild(grid);
         }
 
         function renderCompanyUpdates(content, updates) {
@@ -2909,6 +3279,206 @@
             content.appendChild(grid);
         }
 
+
+        async function initializePlacementActions(grid) {
+            const panels = Array.from(
+                grid.querySelectorAll(".placement-application-actions")
+            );
+
+            if (!panels.length) return;
+
+            function showMessage(panel, message, type = "") {
+                const element = panel.querySelector(".placement-message");
+                element.textContent = message;
+                element.hidden = !message;
+                element.className = "placement-message " + type;
+            }
+
+            async function requestJSON(url, options = {}) {
+                const response = await fetch(url, {
+                    credentials: "same-origin",
+                    ...options
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                return { response, data };
+            }
+
+            let applications;
+
+            try {
+                const { response, data } = await requestJSON(
+                    "/api/applications/my-applications"
+                );
+
+                if (!response.ok || !Array.isArray(data)) {
+                    throw new Error(
+                        "Unable to load your application history."
+                    );
+                }
+
+                applications = new Map(
+                    data.map(item => [Number(item.drive_id), item])
+                );
+
+            } catch (error) {
+                panels.forEach(panel => {
+                    showMessage(panel, error.message, "error");
+                });
+                return;
+            }
+
+            if (!grid.isConnected) return;
+
+            await Promise.all(panels.map(async panel => {
+                const driveId = Number(panel.dataset.driveId);
+                const button = panel.querySelector("button");
+
+                if (!Number.isInteger(driveId) || driveId <= 0) {
+                    showMessage(panel, "Invalid placement drive.", "error");
+                    return;
+                }
+
+                const existing = applications.get(driveId);
+
+                if (existing) {
+                    button.textContent = "Apply Now";
+                    showMessage(panel, "");
+                    return;
+                }
+
+                if (panel.dataset.driveStatus !== "Open") {
+                    button.textContent = "Apply Now";
+                    showMessage(panel, "");
+                    return;
+                }
+
+                try {
+                    const { response, data } = await requestJSON(
+                        `/api/applications/check-eligibility/${driveId}`
+                    );
+
+                    if (!response.ok) {
+                        throw new Error(
+                            data.error || "Unable to check eligibility."
+                        );
+                    }
+
+                    if (data.eligible !== true) {
+                        const reasons = Array.isArray(data.reasons)
+                            ? data.reasons : [];
+
+                        button.textContent = "Apply Now";
+
+                        showMessage(
+                            panel,
+                            reasons.join(" | ") ||
+                                "Eligibility requirements not met.",
+                            "error"
+                        );
+
+                        return;
+                    }
+
+                    if (!panel.isConnected) return;
+
+                    button.textContent = "Apply Now";
+                    button.disabled = false;
+
+                    showMessage(panel, "");
+
+                    button.addEventListener("click", async () => {
+                        if (button.disabled) return;
+
+                        if (!window.confirm(
+                            "Do you want to apply for this placement drive?"
+                        )) return;
+
+                        button.disabled = true;
+                        button.textContent = "Applying...";
+
+                        let completed = false;
+
+                        try {
+                            const { response, data } = await requestJSON(
+                                "/api/applications/",
+                                {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/json",
+                                        "X-CSRFToken": csrfToken
+                                    },
+                                    body: JSON.stringify({
+                                        drive_id: driveId
+                                    })
+                                }
+                            );
+
+                            if (response.status === 201) {
+                                completed = true;
+                                button.textContent = "Apply Now";
+
+                                showMessage(
+                                    panel,
+                                    "Application submitted successfully.",
+                                    "success"
+                                );
+
+                            } else if (response.status === 409) {
+                                completed = true;
+                                button.textContent = "Apply Now";
+
+                                showMessage(
+                                    panel,
+                                    "You have already applied for this drive."
+                                );
+
+                            } else {
+                                const reasons = Array.isArray(data.reasons)
+                                    ? data.reasons.join(" | ") : "";
+
+                                throw new Error(
+                                    [data.error ||
+                                        "Application failed.", reasons]
+                                        .filter(Boolean).join(" ")
+                                );
+                            }
+
+                            if (completed && panel.isConnected) {
+                                const viewButton =
+                                    document.createElement("button");
+
+                                viewButton.type = "button";
+                                viewButton.textContent =
+                                    "View My Applications";
+
+                                viewButton.addEventListener(
+                                    "click",
+                                    () => loadSection("applications")
+                                );
+
+                                panel.appendChild(viewButton);
+                            }
+
+                        } catch (error) {
+                            showMessage(panel, error.message, "error");
+                        } finally {
+                            if (!completed) {
+                                button.disabled = false;
+                                button.textContent = "Apply Now";
+                            }
+                        }
+                    });
+
+                } catch (error) {
+                    button.textContent = "Apply Now";
+                    showMessage(panel, error.message, "error");
+                }
+            }));
+        }
+
+
         function renderPlacementDrives(content, drives) {
             if (!Array.isArray(drives)) {
                 showError(
@@ -2989,11 +3559,29 @@
                     status.classList.add("other");
                 }
 
-                card.append(company, role, details, status);
+                const actions = document.createElement("div");
+                actions.className = "placement-application-actions";
+                actions.dataset.driveId = String(drive.id);
+                actions.dataset.driveStatus = statusText;
+
+                const message = document.createElement("p");
+                message.className = "placement-message";
+                message.setAttribute("role", "status");
+                message.textContent = "Checking application status...";
+
+                const applyButton = document.createElement("button");
+                applyButton.type = "button";
+                applyButton.textContent = "Checking Eligibility...";
+                applyButton.disabled = true;
+
+                actions.append(message, applyButton);
+
+                card.append(company, role, details, status, actions);
                 grid.appendChild(card);
             });
 
             content.appendChild(grid);
+            initializePlacementActions(grid);
         }
 
 
@@ -4118,6 +4706,239 @@ async function loadGrievanceDetails(grievanceId, content) {
 }
 
 
+
+async function loadSkillGap(content) {
+
+    const panel = document.createElement("div");
+    panel.className = "sg-panel";
+
+    function add(parent, tag, text, className = "") {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        el.className = className;
+        parent.appendChild(el);
+        return el;
+    }
+
+    add(panel, "p",
+        "Compare your registered skills with placement requirements."
+    );
+
+    add(panel, "h3", "Select Placement Drive");
+
+    const select = add(panel, "select", "", "sg-select");
+    select.disabled = true;
+
+    const button = add(
+        panel, "button", "Analyze Skills", "sg-button"
+    );
+
+    button.type = "button";
+    button.disabled = true;
+
+    const error = add(panel, "p", "", "sg-error");
+    error.setAttribute("role", "alert");
+
+    const results = add(panel, "div", "", "sg-results");
+
+    content.appendChild(panel);
+
+    async function request(url) {
+        const response = await fetch(url, {
+            credentials: "same-origin"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || "Unable to load data."
+            );
+        }
+
+        return data;
+    }
+
+    select.addEventListener("change", () => {
+        button.disabled = !select.value;
+        results.replaceChildren();
+        error.textContent = "";
+    });
+
+    button.addEventListener("click", async () => {
+
+        if (!select.value) return;
+
+        button.disabled = true;
+        select.disabled = true;
+        button.textContent = "Analyzing...";
+        error.textContent = "";
+        results.replaceChildren();
+
+        try {
+            const data = await request(
+                "/api/skill-gap/" +
+                encodeURIComponent(select.value)
+            );
+
+            if (!panel.isConnected) return;
+
+            const summary = add(
+                results, "div", "", "sg-card"
+            );
+
+            add(summary, "h3",
+                data.job_role || "Placement Role"
+            );
+
+            const percentage = data.match_percentage;
+
+            add(summary, "h2",
+                percentage == null
+                    ? "N/A"
+                    : percentage + "%",
+                "sg-percentage"
+            );
+
+            if (percentage != null) {
+                const progress =
+                    document.createElement("progress");
+
+                progress.max = 100;
+                progress.value = Math.max(
+                    0, Math.min(100, Number(percentage) || 0)
+                );
+
+                summary.appendChild(progress);
+            }
+
+            const grid = add(
+                results, "div", "", "sg-grid"
+            );
+
+            const groups = [
+                ["Required Skills", data.required_skills, "required"],
+                ["Matched Skills", data.matched_skills, "matched"],
+                ["Missing Skills", data.missing_skills, "missing"]
+            ];
+
+            groups.forEach(([title, skills, type]) => {
+
+                const card = add(
+                    grid, "div", "", "sg-card"
+                );
+
+                add(card, "h3", title);
+
+                if (!Array.isArray(skills) || !skills.length) {
+                    add(card, "p", "No skills to display.");
+                    return;
+                }
+
+                skills.forEach(skill => {
+                    add(
+                        card, "span", String(skill),
+                        "sg-skill sg-" + type
+                    );
+                });
+            });
+
+            const learning = add(
+                results, "div", "", "sg-card"
+            );
+
+            add(learning, "h3", "Skill-Learning Priorities");
+
+            const priorities = Array.isArray(
+                data.learning_priorities
+            ) ? data.learning_priorities : [];
+
+            if (priorities.length) {
+                priorities.forEach(item => {
+
+                    const card = add(
+                        learning, "div", "", "sg-priority"
+                    );
+
+                    add(card, "strong",
+                        (item.priority || "Unspecified") +
+                        " Priority"
+                    );
+
+                    add(card, "h4",
+                        item.skill_name || item.skill || "Skill"
+                    );
+
+                    add(card, "p",
+                        item.suggestion ||
+                        item.recommendation || ""
+                    );
+                });
+            } else {
+                add(learning, "p",
+                    "No learning priorities returned."
+                );
+            }
+
+            const method = add(
+                results, "div", "", "sg-card"
+            );
+
+            add(method, "h3", "About This Analysis");
+
+            add(method, "p",
+                data.method ||
+                "Skill matching against placement requirements."
+            );
+
+        } catch (err) {
+            error.textContent = err.message;
+        } finally {
+            button.disabled = !select.value;
+            select.disabled = false;
+            button.textContent = "Analyze Skills";
+        }
+    });
+
+    try {
+        const drives = await request("/api/drives/");
+
+        if (!panel.isConnected) return;
+
+        if (!Array.isArray(drives)) {
+            throw new Error("Invalid placement drive data.");
+        }
+
+        const placeholder = add(
+            select, "option", "Select a placement drive"
+        );
+
+        placeholder.value = "";
+
+        drives.forEach(drive => {
+
+            const option = add(
+                select,
+                "option",
+                (drive.company_name || "Company") +
+                " - " + (drive.job_role || "Placement Role")
+            );
+
+            option.value = String(drive.id);
+        });
+
+        select.disabled = drives.length === 0;
+
+        if (!drives.length) {
+            error.textContent = "No placement drives available.";
+        }
+
+    } catch (err) {
+        error.textContent = err.message;
+    }
+}
+
+
 async function loadSection(section) {
             const content = document.getElementById("content");
             content.replaceChildren();
@@ -4125,6 +4946,11 @@ async function loadSection(section) {
             const heading = document.createElement("h2");
             heading.textContent = titles[section] || "Dashboard";
             content.appendChild(heading);
+
+            if (section === "skill_gap") {
+                await loadSkillGap(content);
+                return;
+            }
 
             if (section === "resume") {
                 await loadResumeAnalysis(content);
@@ -4158,6 +4984,8 @@ async function loadSection(section) {
 
                 if (section === "notifications") {
                     renderNotifications(content, data);
+                } else if (section === "companies") {
+                    renderCompanies(content, data);
                 } else if (section === "company_updates") {
                     renderCompanyUpdates(content, data);
                 } else if (section === "drives") {

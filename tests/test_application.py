@@ -155,7 +155,11 @@ class ApplicationValidationTests(unittest.TestCase):
         )
 
     def test_duplicate_integrity_error_returns_409(self):
-        drive = MagicMock(id=1, status='Open')
+        drive = MagicMock(
+            id=1,
+            status='Open',
+            application_deadline=None
+        )
 
         duplicate_error = IntegrityError(
             'INSERT INTO applications',
@@ -195,7 +199,11 @@ class ApplicationValidationTests(unittest.TestCase):
         mock_rollback.assert_called_once()
 
     def test_other_integrity_error_returns_500(self):
-        drive = MagicMock(id=1, status='Open')
+        drive = MagicMock(
+            id=1,
+            status='Open',
+            application_deadline=None
+        )
 
         integrity_error = IntegrityError(
             'INSERT INTO applications',

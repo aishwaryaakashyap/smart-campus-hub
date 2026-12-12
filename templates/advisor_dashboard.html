@@ -291,6 +291,38 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/advisor-dashboard.css') }}">
 
+
+<style>
+    .advisor-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .advisor-logout-button {
+        background: #762642;
+        color: #ffffff;
+        border: none;
+        border-radius: 7px;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .advisor-logout-button:hover {
+        background: #591b31;
+    }
+
+    .advisor-logout-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+</style>
+
 </head>
 
 <body>
@@ -304,7 +336,17 @@
 
 <main>
     <section class="intro">
-        <h2>Advisor Dashboard</h2>
+        <div class="advisor-title-row">
+            <h2>Advisor Dashboard</h2>
+
+            <button
+                type="button"
+                id="advisorLogoutButton"
+                class="advisor-logout-button"
+                onclick="advisorLogout()">
+                Logout
+            </button>
+        </div>
         <p>Welcome, {{ user.name }}. Review and manage the grievances assigned to you.</p>
     </section>
 
@@ -860,5 +902,53 @@
     loadStudentRegistrations();
 })();
 </script>
+
+<script>
+    async function advisorLogout() {
+        const button = document.getElementById(
+            "advisorLogoutButton"
+        );
+
+        if (button.disabled) return;
+
+        button.disabled = true;
+        button.textContent = "Logging out...";
+
+        try {
+            const token = document.querySelector(
+                'meta[name="csrf-token"]'
+            ).content;
+
+            const response = await fetch(
+                "/api/auth/logout",
+                {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "X-CSRFToken": token
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    "Logout failed. Please try again."
+                );
+            }
+
+            window.location.replace(
+                "/api/auth/login-page"
+            );
+
+        } catch (error) {
+            alert(error.message ||
+                "Unable to connect to the server.");
+
+            button.disabled = false;
+            button.textContent = "Logout";
+        }
+    }
+</script>
+
 </body>
 </html>

@@ -1,5 +1,6 @@
 
 from flask import Blueprint, request, jsonify, session
+from datetime import datetime, timezone, timedelta
 from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 
 from extensions import db
@@ -8,6 +9,23 @@ from services.eligibility import check_eligibility
 from services.notifications import create_notification
 
 application_bp = Blueprint('application', __name__)
+
+
+def get_drive_availability_error(drive):
+    if drive.status != 'Open':
+        return 'This placement drive is closed'
+
+    today = datetime.now(
+        timezone(timedelta(hours=5, minutes=30))
+    ).date()
+
+    if (
+        drive.application_deadline is not None
+        and drive.application_deadline < today
+    ):
+        return 'The application deadline has passed'
+
+    return None
 
 
 def get_session_user(user_id):
@@ -109,6 +127,12 @@ def check_eligibility_route(drive_id):
 
     is_eligible, reasons = check_eligibility(student, drive)
 
+    availability_error = get_drive_availability_error(drive)
+
+    if availability_error:
+        is_eligible = False
+        reasons = [*reasons, availability_error]
+
     return jsonify({
         'drive_id': drive.id,
         'job_role': drive.job_role,
@@ -150,9 +174,11 @@ def apply():
             'error': 'This placement drive has an invalid job role'
         }), 400
 
-    if drive.status != 'Open':
+    availability_error = get_drive_availability_error(drive)
+
+    if availability_error:
         return jsonify({
-            'error': 'This placement drive is closed'
+            'error': availability_error
         }), 400
 
     existing_application = Application.query.filter_by(
@@ -228,6 +254,7 @@ def my_applications():
     for application in applications:
         result.append({
             'application_id': application.id,
+            'drive_id': application.drive_id,
             'company_name': application.drive.company.name,
             'job_role': application.drive.job_role,
             'status': application.status,

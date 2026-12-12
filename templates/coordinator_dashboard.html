@@ -1174,6 +1174,8 @@
         button.disabled = true;
 
         try {
+          let newlyCreatedCompanyId = null;
+
           if (editingCompanyId) {
             await companyRequest("/api/companies/" + editingCompanyId, {
               method: "PUT",
@@ -1182,17 +1184,38 @@
             });
             showCompanyMessage("Company updated successfully.");
           } else {
-            await companyRequest("/api/companies/", {
+            const createdCompany = await companyRequest("/api/companies/", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(payload),
             });
-            showCompanyMessage("Company added successfully.");
+            newlyCreatedCompanyId = createdCompany.id;
+
+            showCompanyMessage(
+              "Company added successfully. Complete the placement drive details to publish the opportunity to students."
+            );
           }
 
           resetCompanyForm();
           await loadCompanies();
+          await loadDriveCompanies();
           await loadPlacementOverview();
+
+          if (newlyCreatedCompanyId) {
+            driveCompany.value = String(newlyCreatedCompanyId);
+
+            document.getElementById("driveLocation").value =
+              payload.location || "";
+
+            document.getElementById("drive-management")
+              .scrollIntoView({ behavior: "smooth" });
+
+            showDriveMessage(
+              "Company selected. Enter the job details and create the placement drive."
+            );
+
+            document.getElementById("driveRole").focus();
+          }
         } catch (error) {
           showCompanyMessage(error.message, "error");
         } finally {
@@ -1216,6 +1239,7 @@
 
           showCompanyMessage("Company deleted successfully.");
           await loadCompanies();
+          await loadDriveCompanies();
           await loadPlacementOverview();
         } catch (error) {
           showCompanyMessage(error.message, "error");
@@ -1242,6 +1266,7 @@
         try {
           const companies = await companyRequest("/api/companies/");
 
+          const selectedCompany = driveCompany.value;
           driveCompany.replaceChildren();
 
           const option = document.createElement("option");
@@ -1255,6 +1280,12 @@
             item.textContent = company.name;
             driveCompany.appendChild(item);
           });
+
+          driveCompany.value = selectedCompany;
+
+          if (driveCompany.selectedIndex === -1) {
+            driveCompany.value = "";
+          }
         } catch (error) {
           showDriveMessage(
             "Unable to load companies: " + error.message,
