@@ -966,6 +966,66 @@
         background: #fbf7f8;
     }
 
+
+/* Student Grievance Submission Form */
+.grievance-submission-panel {
+    border-top: 4px solid var(--burgundy);
+    margin-bottom: 25px;
+}
+
+.grievance-submission-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.grievance-submission-form label {
+    color: var(--burgundy-dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.grievance-submission-form input,
+.grievance-submission-form select,
+.grievance-submission-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8c3cc;
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    margin-bottom: 8px;
+}
+
+.grievance-submission-form textarea {
+    resize: vertical;
+}
+
+.grievance-submission-form input:focus,
+.grievance-submission-form select:focus,
+.grievance-submission-form textarea:focus {
+    outline: 2px solid #c98da3;
+    outline-offset: 1px;
+}
+
+.grievance-submission-form button {
+    align-self: flex-start;
+    padding: 12px 24px;
+}
+
+.grievance-form-message.success {
+    color: #17653a;
+    background: #e1f5e8;
+    padding: 12px;
+    border-radius: 7px;
+}
+
+.grievance-form-message:empty {
+    display: none;
+}
+
 </style>
 
     <link rel="stylesheet"
@@ -1071,7 +1131,7 @@
             <div class="card clickable-card"
                  onclick="loadSection('grievances')">
                 <h3>Grievances</h3>
-                <p>Track grievances you have submitted.</p>
+                <p>Submit new grievances and track their progress.</p>
             </div>
 
             <div class="card clickable-card"
@@ -3619,12 +3679,183 @@ async function renderStudentSkills(content, skills) {
 }
 
 
+
+async function renderGrievanceSubmissionForm(container) {
+    const panel = document.createElement("div");
+    panel.className = "card grievance-submission-panel";
+
+    panel.innerHTML = `
+        <h3>Submit a New Grievance</h3>
+        <p>Report an issue to the campus administration.</p>
+
+        <form class="grievance-submission-form">
+            <label for="grievance-title">Grievance Title *</label>
+            <input id="grievance-title" name="title"
+                   type="text" maxlength="200" required
+                   placeholder="Enter grievance title">
+
+            <label for="grievance-category">Category *</label>
+            <select id="grievance-category"
+                    name="category_id" required disabled>
+                <option value="">Loading categories...</option>
+            </select>
+
+            <label for="grievance-description">Description *</label>
+            <textarea id="grievance-description"
+                      name="description" rows="5" required
+                      placeholder="Describe your issue in detail"></textarea>
+
+            <label for="grievance-priority">Priority *</label>
+            <select id="grievance-priority" name="priority" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label for="grievance-location">Location (Optional)</label>
+            <input id="grievance-location" name="location"
+                   type="text" maxlength="255"
+                   placeholder="Building, classroom or campus location">
+
+            <button type="submit" disabled>
+                Submit Grievance
+            </button>
+
+            <p class="grievance-form-message"
+               role="status" aria-live="polite"></p>
+        </form>
+    `;
+
+    container.appendChild(panel);
+
+    const form = panel.querySelector("form");
+    const categorySelect = form.elements.category_id;
+    const submitButton = form.querySelector("button");
+    const message = form.querySelector(".grievance-form-message");
+
+    try {
+        const response = await fetch(
+            "/api/grievances/categories",
+            { credentials: "same-origin" }
+        );
+
+        const categories = await response.json();
+
+        if (!response.ok || !Array.isArray(categories)) {
+            throw new Error("Unable to load grievance categories.");
+        }
+
+        categorySelect.replaceChildren(
+            new Option("Select a category", "")
+        );
+
+        if (categories.length === 0) {
+            throw new Error(
+                "No grievance categories are currently available."
+            );
+        }
+
+        categories.forEach(category => {
+            categorySelect.add(
+                new Option(category.name, category.id)
+            );
+        });
+
+        categorySelect.disabled = false;
+        submitButton.disabled = false;
+
+    } catch (error) {
+        message.className = "grievance-form-message error";
+        message.textContent = error.message;
+        return;
+    }
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (submitButton.disabled) return;
+
+        const payload = {
+            title: form.elements.title.value.trim(),
+            category_id: Number(categorySelect.value),
+            description: form.elements.description.value.trim(),
+            priority: form.elements.priority.value,
+            location: form.elements.location.value.trim() || null
+        };
+
+        if (!payload.title || !payload.description ||
+            !Number.isInteger(payload.category_id) ||
+            payload.category_id <= 0) {
+            message.className = "grievance-form-message error";
+            message.textContent = "Please complete all required fields.";
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+        message.textContent = "";
+
+        try {
+            const response = await fetch("/api/grievances/", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrfToken
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.error || "Unable to submit grievance."
+                );
+            }
+
+            form.reset();
+
+            message.className = "grievance-form-message success";
+            message.textContent = "Grievance submitted successfully.";
+
+            if (panel.isConnected) {
+                await loadSection("grievances");
+
+                const heading = container.querySelector("h2");
+
+                if (heading) {
+                    const notice = document.createElement("p");
+                    notice.className = "grievance-form-message success";
+                    notice.textContent =
+                        "Grievance submitted successfully.";
+                    heading.insertAdjacentElement("afterend", notice);
+                }
+            }
+
+        } catch (error) {
+            message.className = "grievance-form-message error";
+            message.textContent = error.message;
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Grievance";
+        }
+    });
+}
+
+
 async function renderStudentGrievances(content, grievances) {
     content.replaceChildren();
 
     const heading = document.createElement("h2");
     heading.textContent = "My Grievances";
     content.appendChild(heading);
+
+    renderGrievanceSubmissionForm(content);
+
+    const historyHeading = document.createElement("h3");
+    historyHeading.textContent = "Grievance History";
+    content.appendChild(historyHeading);
 
     if (!Array.isArray(grievances)) {
         showError(content, "Unable to load your grievances.");
